@@ -1,11 +1,11 @@
 # qa-portfolio
-HI! I'm Heyder , a 3-rd year student in Baku studying at AzTU computer engineering , learning Manual QA with API testing experience. Currently starting to learn Java + selenium.
+HI! I'm Heyder , a 3-rd year student in Baku studying at AzTU computer engineering , learning Manual QA with API testing experience. Currently starting to learn Javascript.
 ## skills
 manual testing 
 API testing
 SQL (basics) 
 Python(basics)
-learning: Java + selenium
+learning: Javascript
 
 ## Repository contents
 - `bug-reports/`: bug reports from my test sandbox
