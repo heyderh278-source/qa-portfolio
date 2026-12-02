@@ -12,6 +12,7 @@ learning: Javascript
 - `test-cases/`: test cases and checklists
 - `api/`: Postman collection with tests
 - `sql/`: SQL queries with task descriptions
+- `taskflow/`: TaskFlow task-list app with Playwright UI tests (Page Object Model)
 
 ## Test sandbox
 I set up my own test site on a local server and tested it: Frontend and validation.

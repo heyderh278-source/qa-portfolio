@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow</title>
+  <style>
+    body { font-family: sans-serif; max-width: 640px; margin: 48px auto; padding: 0 16px; }
+    form { display: flex; gap: 8px; margin: 20px 0; }
+    input { flex: 1; padding: 8px; }
+    button, select { padding: 8px; }
+    li { display: flex; align-items: center; gap: 8px; margin: 10px 0; }
+    li span { flex: 1; }
+    li.completed span { text-decoration: line-through; color: #666; }
+    #message { min-height: 1.5em; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>TaskFlow — список задач</h1>
+    <form id="task-form">
+      <label for="task-input">Новая задача</label>
+      <input id="task-input" name="task" type="text">
+      <button type="submit">Добавить</button>
+    </form>
+    <p id="message" role="status" aria-live="polite"></p>
+    <label for="filter">Показать</label>
+    <select id="filter">
+      <option value="all">Все задачи</option>
+      <option value="active">Активные</option>
+      <option value="completed">Выполненные</option>
+    </select>
+    <ul id="task-list" aria-label="Список задач"></ul>
+  </main>
+  <script>
+    const form = document.querySelector('#task-form');
+    const input = document.querySelector('#task-input');
+    const list = document.querySelector('#task-list');
+    const message = document.querySelector('#message');
+    const filter = document.querySelector('#filter');
+    const tasks = [];
+
+    function renderTasks() {
+      list.replaceChildren();
+      const visibleTasks = tasks.filter((task) => {
+        if (filter.value === 'active') return !task.completed;
+        if (filter.value === 'completed') return task.completed;
+        return true;
+      });
+
+      for (const task of visibleTasks) {
+        const item = document.createElement('li');
+        item.className = task.completed ? 'completed' : '';
+
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.checked = task.completed;
+        checkbox.setAttribute('aria-label', `Выполнено: ${task.title}`);
+        checkbox.addEventListener('change', () => {
+          task.completed = checkbox.checked;
+          renderTasks();
+        });
+
+        const title = document.createElement('span');
+        title.textContent = task.title;
+
+        const deleteButton = document.createElement('button');
+        deleteButton.type = 'button';
+        deleteButton.textContent = 'Удалить';
+        deleteButton.addEventListener('click', () => {
+          const index = tasks.indexOf(task);
+          tasks.splice(index, 1);
+          message.textContent = 'Задача удалена';
+          renderTasks();
+        });
+
+        item.append(checkbox, title, deleteButton);
+        list.append(item);
+      }
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const title = input.value.trim();
+      if (!title) {
+        message.textContent = 'Введите название задачи';
+        return;
+      }
+      tasks.push({ title, completed: false });
+      input.value = '';
+      message.textContent = 'Задача добавлена';
+      renderTasks();
+    });
+
+    filter.addEventListener('change', renderTasks);
+  </script>
+</body>
+</html>

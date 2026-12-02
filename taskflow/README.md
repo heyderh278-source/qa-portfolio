@@ -1,0 +1,66 @@
+# TaskFlow — Playwright UI tests
+
+TaskFlow is a small local task-list application used to practise browser test automation. It is a standalone HTML page with JavaScript; tasks are kept in memory and reset when the page is reloaded. The tests use Playwright Test and the Page Object Model.
+
+## Features
+
+- Add a task and show a success message.
+- Reject empty and whitespace-only task names.
+- Trim spaces around a task name.
+- Clear the input after adding a task.
+- Mark tasks complete, undo completion, and filter all, active, or completed tasks.
+- Delete a selected task while keeping other tasks in the list.
+
+## Test coverage
+
+The suite contains 10 tests:
+
+| # | Test | What it checks |
+|---|------|----------------|
+| 1 | `adding a task` | A task is added, the success message is shown, and the list contains the new item. |
+| 2 | `cannot add an empty task` | An empty name is rejected and the list stays empty. |
+| 3 | `filters` | Completed and active filters show the correct tasks. |
+| 4 | `deleting task` | A task is deleted and the deletion message is shown. |
+| 5 | `adding whitespace-only task` | A name made only of spaces is rejected. |
+| 6 | `all tasks filter` | The "all" filter shows both completed and active tasks. |
+| 7 | `empty field after adding a task` | The input is cleared after a successful add. |
+| 8 | `deleting one task, leaving the other` | Only the selected task is removed. |
+| 9 | `uncheck task` | Completion can be undone and filters update accordingly. |
+| 10 | `spaces` | Spaces around a task name are trimmed. |
+
+## Project structure
+
+```text
+taskflow/
+├── taskflow.html          # TaskFlow application
+├── TaskFlowPage.js        # Page Object and page actions
+├── taskflow.spec.js       # Playwright tests
+├── playwright.config.cjs  # Playwright configuration
+├── package.json
+├── package-lock.json
+├── README.md
+└── .gitignore
+```
+
+## Requirements
+
+- Node.js 18 or newer.
+- Microsoft Edge: the Playwright configuration uses the `msedge` channel, so Edge must be installed.
+
+## Run the tests
+
+Run these commands from the `taskflow` folder:
+
+```powershell
+npm install
+npm test
+```
+
+Useful commands:
+
+```powershell
+npm run test:headed   # run with a visible browser
+npm run report        # open the HTML report
+```
+
+The tests open `taskflow.html` directly from the file system, so no local server is required.
