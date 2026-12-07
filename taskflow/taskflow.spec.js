@@ -111,3 +111,13 @@ test('spaces', async ({ page }) => {
     await taskflowPage.addTask();
     await expect(taskflowPage.taskList.getByText('code')).toHaveText('code');
 });
+
+test('adding a task with enter', async ({ page }) => {
+    const taskflowPage = new TaskFlowPage(page);
+    await taskflowPage.open();
+    await taskflowPage.fillTask('find a job');
+    await taskflowPage.taskInput.press('Enter');
+    await expect(taskflowPage.taskList.getByText('find a job')).toHaveText('find a job');
+    await expect(taskflowPage.pageStatus).toHaveText('Задача добавлена');
+    await expect(taskflowPage.taskInput).toHaveValue('');
+});

@@ -4,7 +4,7 @@ TaskFlow is a small local task-list application used to practise browser test au
 
 ## Features
 
-- Add a task and show a success message.
+- Add a task with the button or the Enter key and show a success message.
 - Reject empty and whitespace-only task names.
 - Trim spaces around a task name.
 - Clear the input after adding a task.
@@ -13,7 +13,7 @@ TaskFlow is a small local task-list application used to practise browser test au
 
 ## Test coverage
 
-The suite contains 10 tests:
+The suite contains 11 tests:
 
 | # | Test | What it checks |
 |---|------|----------------|
@@ -27,6 +27,7 @@ The suite contains 10 tests:
 | 8 | `deleting one task, leaving the other` | Only the selected task is removed. |
 | 9 | `uncheck task` | Completion can be undone and filters update accordingly. |
 | 10 | `spaces` | Spaces around a task name are trimmed. |
+| 11 | `adding a task with enter` | A task can be added by pressing Enter; the success message is shown and the input is cleared. |
 
 ## Project structure
 
