@@ -1,0 +1,52 @@
+name: Playwright Tests — TaskFlow
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: playwright-taskflow-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: TaskFlow (Microsoft Edge)
+    runs-on: windows-latest
+
+    defaults:
+      run:
+        working-directory: taskflow
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '22.23.4'
+          cache: npm
+          cache-dependency-path: taskflow/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Microsoft Edge
+        run: npx playwright install --no-progress msedge
+
+      - name: Run TaskFlow Playwright tests
+        run: npm test
+
+      - name: Upload Playwright report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v5
+        with:
+          name: taskflow-playwright-artifacts
+          path: |
+            taskflow/playwright-report/
+            taskflow/test-results/
+          if-no-files-found: ignore
+          retention-days: 30
