@@ -36,6 +36,9 @@ class TaskFlowPage {
         const checkbox = this.taskList.getByRole('checkbox', { name: `Выполнено: ${title}` });
         await checkbox.uncheck();
     }
+    async enter() {
+        await this.taskInput.press('Enter');
+    }
 }
 
 module.exports = { TaskFlowPage };

@@ -116,8 +116,17 @@ test('adding a task with enter', async ({ page }) => {
     const taskflowPage = new TaskFlowPage(page);
     await taskflowPage.open();
     await taskflowPage.fillTask('find a job');
-    await taskflowPage.taskInput.press('Enter');
+    await taskflowPage.enter();
     await expect(taskflowPage.taskList.getByText('find a job')).toHaveText('find a job');
     await expect(taskflowPage.pageStatus).toHaveText('Задача добавлена');
     await expect(taskflowPage.taskInput).toHaveValue('');
+});
+
+test('pressing enter with empty field', async ({ page }) => {
+    const taskflowPage = new TaskFlowPage(page);
+    await taskflowPage.open();
+    await taskflowPage.enter();
+    await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(0);
+    await expect(taskflowPage.taskInput).toHaveValue('');
+    await expect(taskflowPage.pageStatus).toHaveText('Введите название задачи');
 });
