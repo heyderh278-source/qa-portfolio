@@ -19,13 +19,13 @@ The suite contains 12 tests:
 |---|------|----------------|
 | 1 | `adding a task` | A task is added, the success message is shown, and the list contains the new item. |
 | 2 | `cannot add an empty task` | An empty name is rejected and the list stays empty. |
-| 3 | `filters` | Completed and active filters show the correct tasks. |
+| 3 | `filters` | Completed, active, and all filters show only the correct tasks. |
 | 4 | `deleting task` | A task is deleted and the deletion message is shown. |
 | 5 | `adding whitespace-only task` | A name made only of spaces is rejected. |
 | 6 | `all tasks filter` | The "all" filter shows both completed and active tasks. |
 | 7 | `empty field after adding a task` | The input is cleared after a successful add. |
 | 8 | `deleting one task, leaving the other` | Only the selected task is removed. |
-| 9 | `uncheck task` | Completion can be undone and filters update accordingly. |
+| 9 | `uncheck task` | Checkbox state changes correctly and filters update after completion is undone. |
 | 10 | `spaces` | Spaces around a task name are trimmed. |
 | 11 | `adding a task with enter` | A task can be added by pressing Enter; the success message is shown and the input is cleared. |
 | 12 | `pressing enter with empty field` | Pressing Enter on an empty field is rejected; the list stays empty and the validation message is shown. |

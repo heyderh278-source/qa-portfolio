@@ -24,11 +24,19 @@ test('filters', async ({ page }) => {
     await taskflowPage.open();
     await taskflowPage.fillTask('Купить хлеб');
     await taskflowPage.addTask();
+    await taskflowPage.fillTask('test');
+    await taskflowPage.addTask();
     await taskflowPage.completeTask('Купить хлеб');
     await taskflowPage.selectFilter('completed');
     await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(1);
+    await expect(taskflowPage.taskList.getByText('Купить хлеб')).toHaveText('Купить хлеб');
     await taskflowPage.selectFilter('active');
-    await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(0);
+    await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(1);
+    await expect(taskflowPage.taskList.getByText('test')).toHaveText('test');
+    await taskflowPage.selectFilter('all');
+    await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(2);
+    await expect(taskflowPage.taskList.getByText('Купить хлеб')).toHaveText('Купить хлеб');
+    await expect(taskflowPage.taskList.getByText('test')).toHaveText('test');
 });
 
 test('deleting task', async ({ page }) => {
@@ -92,12 +100,14 @@ test('uncheck task', async ({ page }) => {
     await taskflowPage.fillTask('code');
     await taskflowPage.addTask();
     await taskflowPage.completeTask('code');
+    await expect(taskflowPage.taskList.getByRole('checkbox', { name: 'Выполнено: code' })).toBeChecked();
     await taskflowPage.selectFilter('completed');
     await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(1);
     await taskflowPage.selectFilter('active');
     await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(0);
     await taskflowPage.selectFilter('all');
     await taskflowPage.uncheckTask('code');
+    await expect(taskflowPage.taskList.getByRole('checkbox', { name: 'Выполнено: code' })).not.toBeChecked();
     await taskflowPage.selectFilter('completed');
     await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(0);
     await taskflowPage.selectFilter('active');
