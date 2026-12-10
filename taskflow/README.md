@@ -9,11 +9,11 @@ TaskFlow is a small local task-list application used to practise browser test au
 - Trim spaces around a task name.
 - Clear the input after adding a task.
 - Mark tasks complete, undo completion, and filter all, active, or completed tasks.
-- Delete a selected task while keeping other tasks in the list.
+- Delete a selected task while keeping other tasks in the list, including duplicate and completed tasks.
 
 ## Test coverage
 
-The suite contains 12 tests:
+The suite contains 14 tests:
 
 | # | Test | What it checks |
 |---|------|----------------|
@@ -29,6 +29,8 @@ The suite contains 12 tests:
 | 10 | `spaces` | Spaces around a task name are trimmed. |
 | 11 | `adding a task with enter` | A task can be added by pressing Enter; the success message is shown and the input is cleared. |
 | 12 | `pressing enter with empty field` | Pressing Enter on an empty field is rejected; the list stays empty and the validation message is shown. |
+| 13 | `deleting completed task from completed filter` | A completed task can be deleted from the completed filter, and the remaining task stays visible under all filters. |
+| 14 | `deleting similar tasks` | Only the first of two tasks with the same name is deleted. |
 
 ## Project structure
 

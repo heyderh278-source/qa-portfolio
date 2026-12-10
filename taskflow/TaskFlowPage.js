@@ -29,7 +29,7 @@ class TaskFlowPage {
         await checkbox.check();
     }
     async deleteTask(name) {
-        const deltask = this.taskList.getByRole('listitem').filter({ hasText: name }).getByRole('button', { name: 'Удалить' });
+        const deltask = this.taskList.getByRole('listitem').filter({ hasText: name }).getByRole('button', { name: 'Удалить' }).first();
         await deltask.click();
     }
     async uncheckTask(title) {

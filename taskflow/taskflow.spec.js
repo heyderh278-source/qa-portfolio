@@ -140,3 +140,37 @@ test('pressing enter with empty field', async ({ page }) => {
     await expect(taskflowPage.taskInput).toHaveValue('');
     await expect(taskflowPage.pageStatus).toHaveText('Введите название задачи');
 });
+
+test('deleting completed task from completed filter', async ({ page }) => {
+    const taskflowPage = new TaskFlowPage(page);
+    await taskflowPage.open();
+    await taskflowPage.fillTask('code');
+    await taskflowPage.addTask();
+    await taskflowPage.fillTask('test');
+    await taskflowPage.addTask();
+    await taskflowPage.completeTask('code');
+    await taskflowPage.selectFilter('completed');
+    await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(1);
+    await expect(taskflowPage.taskList.getByText('code')).toHaveText('code');
+    await taskflowPage.selectFilter('active');
+    await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(1);
+    await expect(taskflowPage.taskList.getByText('test')).toHaveText('test');
+    await taskflowPage.selectFilter('completed');
+    await taskflowPage.deleteTask('code');
+    await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(0);
+    await taskflowPage.selectFilter('all');
+    await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(1);
+    await expect(taskflowPage.taskList.getByText('test')).toHaveText('test');
+});
+
+test('deleting similar tasks', async ({ page }) => {
+    const taskflowPage = new TaskFlowPage(page);
+    await taskflowPage.open();
+    await taskflowPage.fillTask('code');
+    await taskflowPage.addTask();
+    await taskflowPage.fillTask('code');
+    await taskflowPage.addTask();
+    await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(2);
+    await taskflowPage.deleteTask('code');
+    await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(1);
+});
