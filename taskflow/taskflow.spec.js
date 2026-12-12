@@ -174,3 +174,16 @@ test('deleting similar tasks', async ({ page }) => {
     await taskflowPage.deleteTask('code');
     await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(1);
 });
+
+test('adding a task after validation error', async ({ page }) => {
+    const taskflowPage = new TaskFlowPage(page);
+    await taskflowPage.open();
+    await taskflowPage.enter();
+    await expect(taskflowPage.pageStatus).toHaveText('Введите название задачи');
+    await taskflowPage.fillTask('code');
+    await taskflowPage.addTask();
+    await expect(taskflowPage.pageStatus).toHaveText('Задача добавлена');
+    await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(1);
+    await expect(taskflowPage.taskList.getByText('code')).toHaveText('code');
+    await expect(taskflowPage.taskInput).toHaveValue('');
+});
