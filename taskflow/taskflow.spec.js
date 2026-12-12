@@ -102,12 +102,14 @@ test('uncheck task', async ({ page }) => {
     await taskflowPage.completeTask('code');
     await expect(taskflowPage.taskList.getByRole('checkbox', { name: 'Выполнено: code' })).toBeChecked();
     await taskflowPage.selectFilter('completed');
+    await expect(taskflowPage.taskList.getByText('code')).toHaveCSS('text-decoration-line', 'line-through');
     await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(1);
     await taskflowPage.selectFilter('active');
     await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(0);
     await taskflowPage.selectFilter('all');
     await taskflowPage.uncheckTask('code');
     await expect(taskflowPage.taskList.getByRole('checkbox', { name: 'Выполнено: code' })).not.toBeChecked();
+    await expect(taskflowPage.taskList.getByText('code')).toHaveCSS('text-decoration-line', 'none');
     await taskflowPage.selectFilter('completed');
     await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(0);
     await taskflowPage.selectFilter('active');
