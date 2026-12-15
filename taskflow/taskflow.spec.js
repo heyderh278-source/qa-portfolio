@@ -32,9 +32,11 @@ test.describe('TaskFlow', () => {
         await taskflowPage.selectFilter('completed');
         await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(1);
         await expect(taskflowPage.taskList.getByText('Купить хлеб')).toHaveText('Купить хлеб');
+        await expect(taskflowPage.taskList.getByText('test')).toBeHidden();
         await taskflowPage.selectFilter('active');
         await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(1);
         await expect(taskflowPage.taskList.getByText('test')).toHaveText('test');
+        await expect(taskflowPage.taskList.getByText('Купить хлеб')).toBeHidden();
         await taskflowPage.selectFilter('all');
         await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(2);
         await expect(taskflowPage.taskList.getByText('Купить хлеб')).toHaveText('Купить хлеб');
@@ -104,6 +106,7 @@ test.describe('TaskFlow', () => {
         await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(0);
         await taskflowPage.selectFilter('active');
         await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(1);
+        await expect(taskflowPage.taskList.getByRole('checkbox', { name: 'Выполнено: code' })).not.toBeChecked();
     });
 
     test('spaces', async () => {
