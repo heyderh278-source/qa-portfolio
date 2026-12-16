@@ -170,4 +170,19 @@ test.describe('TaskFlow', () => {
         await expect(taskflowPage.taskList.getByText('code')).toHaveText('code');
         await expect(taskflowPage.taskInput).toHaveValue('');
     });
+
+    test('initial state', async () => {
+        await expect(taskflowPage.taskInput).toHaveValue('');
+        await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(0);
+        await expect(taskflowPage.filter).toHaveValue('all');
+        await expect(taskflowPage.pageStatus).toHaveText('');
+    });
+
+    test('special symbols', async () => {
+        await taskflowPage.fillTask('buy <b>bread</b> & milk!');
+        await taskflowPage.addTask();
+        await expect(taskflowPage.taskList.getByText('buy <b>bread</b> & milk!')).toHaveText('buy <b>bread</b> & milk!');
+        await expect(taskflowPage.pageStatus).toHaveText('Задача добавлена');
+        await expect(taskflowPage.taskInput).toHaveValue('');
+    });
 });

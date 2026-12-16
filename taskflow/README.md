@@ -13,7 +13,7 @@ TaskFlow is a small local task-list application used to practise browser test au
 
 ## Test coverage
 
-The suite contains 15 tests:
+The suite contains 17 tests:
 
 | # | Test | What it checks |
 |---|------|----------------|
@@ -32,6 +32,8 @@ The suite contains 15 tests:
 | 13 | `deleting completed task from completed filter` | A completed task can be deleted from the completed filter, and the remaining task stays visible under all filters. |
 | 14 | `deleting similar tasks` | Only the first of two tasks with the same name is deleted. |
 | 15 | `adding a task after validation error` | After a validation error, a valid task is added normally and the input is cleared. |
+| 16 | `initial state` | On load, the input is empty, the list has no tasks, the default filter is "all", and no status is shown. |
+| 17 | `special symbols` | HTML-like characters are displayed as plain text, the task is added, and the input is cleared. |
 
 ## Project structure
 
