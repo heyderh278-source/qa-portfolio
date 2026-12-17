@@ -185,4 +185,27 @@ test.describe('TaskFlow', () => {
         await expect(taskflowPage.pageStatus).toHaveText('Задача добавлена');
         await expect(taskflowPage.taskInput).toHaveValue('');
     });
+
+    test('completing one of similar tasks', async () => {
+        await taskflowPage.fillTask('code');
+        await taskflowPage.addTask();
+        await taskflowPage.fillTask('code');
+        await taskflowPage.addTask();
+        await taskflowPage.completeTask('code');
+        await taskflowPage.selectFilter('completed');
+        await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(1);
+        await taskflowPage.selectFilter('active');
+        await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(1);
+        await taskflowPage.selectFilter('all');
+        await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(2);
+    });
+
+    test('long task', async () => {
+        const task = 'code'.repeat(150);
+        await taskflowPage.fillTask(task);
+        await taskflowPage.addTask();
+        await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(1);
+        await expect(taskflowPage.taskList.getByText(task)).toHaveText(task);
+        await expect(taskflowPage.taskInput).toHaveValue('');
+    });
 });

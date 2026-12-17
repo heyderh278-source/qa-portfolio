@@ -25,7 +25,7 @@ class TaskFlowPage {
         await this.filter.selectOption(value);
     }
     async completeTask(title) {
-        const checkbox = this.taskList.getByRole('checkbox', { name: `Выполнено: ${title}` });
+        const checkbox = this.taskList.getByRole('checkbox', { name: `Выполнено: ${title}` }).first();
         await checkbox.check();
     }
     async deleteTask(name) {
