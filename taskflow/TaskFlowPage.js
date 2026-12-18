@@ -33,7 +33,7 @@ class TaskFlowPage {
         await deltask.click();
     }
     async uncheckTask(title) {
-        const checkbox = this.taskList.getByRole('checkbox', { name: `Выполнено: ${title}` });
+        const checkbox = this.taskList.getByRole('checkbox', { name: `Выполнено: ${title}` }).first();
         await checkbox.uncheck();
     }
     async enter() {

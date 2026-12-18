@@ -208,4 +208,37 @@ test.describe('TaskFlow', () => {
         await expect(taskflowPage.taskList.getByText(task)).toHaveText(task);
         await expect(taskflowPage.taskInput).toHaveValue('');
     });
+
+    test('deleting all tasks and adding a new one', async () => {
+        await taskflowPage.fillTask('code');
+        await taskflowPage.addTask();
+        await taskflowPage.fillTask('test');
+        await taskflowPage.addTask();
+        await taskflowPage.deleteTask('code');
+        await expect(taskflowPage.pageStatus).toHaveText('Задача удалена');
+        await taskflowPage.deleteTask('test');
+        await expect(taskflowPage.pageStatus).toHaveText('Задача удалена');
+        await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(0);
+        await taskflowPage.fillTask('write');
+        await taskflowPage.addTask();
+        await expect(taskflowPage.pageStatus).toHaveText('Задача добавлена');
+        await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(1);
+        await expect(taskflowPage.taskList.getByText('write')).toHaveText('write');
+    });
+
+    test('unchecking one of similar tasks', async () => {
+        await taskflowPage.fillTask('code');
+        await taskflowPage.addTask();
+        await taskflowPage.fillTask('code');
+        await taskflowPage.addTask();
+        await taskflowPage.completeTask('code');
+        await taskflowPage.selectFilter('completed');
+        await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(1);
+        await taskflowPage.selectFilter('all');
+        await taskflowPage.uncheckTask('code');
+        await taskflowPage.selectFilter('completed');
+        await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(0);
+        await taskflowPage.selectFilter('active');
+        await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(2);
+    });
 });
