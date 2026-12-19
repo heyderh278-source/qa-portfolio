@@ -241,4 +241,15 @@ test.describe('TaskFlow', () => {
         await taskflowPage.selectFilter('active');
         await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(2);
     });
+
+    test('adding a task on narrow viewport', async () => {
+        await taskflowPage.page.setViewportSize({
+            width: 375,
+            height: 812
+        });
+        await expect(taskflowPage.taskInput).toBeVisible();
+        await taskflowPage.fillTask('code');
+        await taskflowPage.addTask();
+        await expect(taskflowPage.taskList.getByText('code')).toBeVisible();
+    });
 });

@@ -13,7 +13,7 @@ TaskFlow is a small local task-list application used to practise browser test au
 
 ## Test coverage
 
-The suite contains 21 tests:
+The suite contains 22 tests:
 
 | # | Test | What it checks |
 |---|------|----------------|
@@ -38,6 +38,7 @@ The suite contains 21 tests:
 | 19 | `long task` | A very long task name is added and displayed correctly, and the input is cleared. |
 | 20 | `deleting all tasks and adding a new one` | After all tasks are deleted, a new task can be added and the list updates correctly. |
 | 21 | `unchecking one of similar tasks` | Unchecking one of two same-named completed tasks affects only one task across all filters. |
+| 22 | `adding a task on narrow viewport` | On a 375x812 viewport, the input is visible and a task can be added and seen. |
 
 ## Project structure
 
