@@ -252,4 +252,25 @@ test.describe('TaskFlow', () => {
         await taskflowPage.addTask();
         await expect(taskflowPage.taskList.getByText('code')).toBeVisible();
     });
+
+    test('tasks disappear after reload', async () => {
+        await taskflowPage.fillTask('code');
+        await taskflowPage.addTask();
+        await taskflowPage.fillTask('test');
+        await taskflowPage.addTask();
+        await taskflowPage.completeTask('test');
+        await taskflowPage.selectFilter('active');
+        await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(1);
+        await expect(taskflowPage.taskList.getByText('code')).toHaveText('code');
+        await taskflowPage.selectFilter('completed');
+        await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(1);
+        await expect(taskflowPage.taskList.getByText('test')).toHaveText('test');
+        await taskflowPage.selectFilter('all');
+        await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(2);
+        await taskflowPage.open();
+        await expect(taskflowPage.taskInput).toHaveValue('');
+        await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(0);
+        await expect(taskflowPage.filter).toHaveValue('all');
+        await expect(taskflowPage.pageStatus).toHaveText('');
+    });
 });
