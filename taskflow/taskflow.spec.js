@@ -130,6 +130,13 @@ test.describe('TaskFlow', () => {
         await expect(taskflowPage.pageStatus).toHaveText('Введите название задачи');
     });
 
+    test('pressing enter with spaces', async () => {
+        await taskflowPage.fillTask('     ');
+        await taskflowPage.enter();
+        await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(0);
+        await expect(taskflowPage.pageStatus).toHaveText('Введите название задачи');
+    });
+
     test('deleting completed task from completed filter', async () => {
         await taskflowPage.fillTask('code');
         await taskflowPage.addTask();
@@ -158,6 +165,17 @@ test.describe('TaskFlow', () => {
         await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(2);
         await taskflowPage.deleteTask('code');
         await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(1);
+    });
+
+    test('similar tasks', async () => {
+        await taskflowPage.fillTask('code');
+        await taskflowPage.addTask();
+        await taskflowPage.fillTask('code');
+        await taskflowPage.addTask();
+        await expect(taskflowPage.pageStatus).toHaveText('Задача добавлена');
+        await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(2);
+        const task = taskflowPage.taskList.getByText('code').first();
+        await expect(task).toHaveText('code');
     });
 
     test('adding a task after validation error', async () => {
@@ -272,5 +290,49 @@ test.describe('TaskFlow', () => {
         await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(0);
         await expect(taskflowPage.filter).toHaveValue('all');
         await expect(taskflowPage.pageStatus).toHaveText('');
+    });
+
+    test('deleting active task from active filter', async () => {
+        await taskflowPage.fillTask('code');
+        await taskflowPage.enter();
+        await taskflowPage.fillTask('test');
+        await taskflowPage.enter();
+        await taskflowPage.completeTask('code');
+        await taskflowPage.selectFilter('active');
+        await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(1);
+        await expect(taskflowPage.taskList.getByText('test')).toHaveText('test');
+        await taskflowPage.deleteTask('test');
+        await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(0);
+        await taskflowPage.selectFilter('completed');
+        await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(1);
+        await expect(taskflowPage.taskList.getByText('code')).toHaveText('code');
+        await taskflowPage.selectFilter('all');
+        await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(1);
+    });
+
+    test('filter switching keeps task completed', async () => {
+        await taskflowPage.fillTask('code');
+        await taskflowPage.addTask();
+        await taskflowPage.completeTask('code');
+        await taskflowPage.selectFilter('completed');
+        await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(1);
+        await taskflowPage.selectFilter('active');
+        await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(0);
+        await taskflowPage.selectFilter('all');
+        await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(1);
+        await taskflowPage.selectFilter('active');
+        await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(0);
+        await taskflowPage.selectFilter('completed');
+        await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(1);
+        await expect(taskflowPage.taskList.getByRole('checkbox', { name: 'Выполнено: code' })).toBeChecked();
+    });
+
+    test('empty filters', async () => {
+        await taskflowPage.selectFilter('completed');
+        await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(0);
+        await taskflowPage.selectFilter('active');
+        await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(0);
+        await taskflowPage.selectFilter('all');
+        await expect(taskflowPage.taskList.getByRole('listitem')).toHaveCount(0);
     });
 });

@@ -13,7 +13,7 @@ TaskFlow is a small local task-list application used to practise browser test au
 
 ## Test coverage
 
-The suite contains 23 tests:
+The suite contains 28 tests:
 
 | # | Test | What it checks |
 |---|------|----------------|
@@ -29,17 +29,22 @@ The suite contains 23 tests:
 | 10 | `spaces` | Spaces around a task name are trimmed. |
 | 11 | `adding a task with enter` | A task can be added by pressing Enter; the success message is shown and the input is cleared. |
 | 12 | `pressing enter with empty field` | Pressing Enter on an empty field is rejected; the list stays empty and the validation message is shown. |
-| 13 | `deleting completed task from completed filter` | A completed task can be deleted from the completed filter, and the remaining task stays visible under all filters. |
-| 14 | `deleting similar tasks` | Only the first of two tasks with the same name is deleted. |
-| 15 | `adding a task after validation error` | After a validation error, a valid task is added normally and the input is cleared. |
-| 16 | `initial state` | On load, the input is empty, the list has no tasks, the default filter is "all", and no status is shown. |
-| 17 | `special symbols` | HTML-like characters are displayed as plain text, the task is added, and the input is cleared. |
-| 18 | `completing one of similar tasks` | Completing one of two tasks with the same name affects only one task across all filters. |
-| 19 | `long task` | A very long task name is added and displayed correctly, and the input is cleared. |
-| 20 | `deleting all tasks and adding a new one` | After all tasks are deleted, a new task can be added and the list updates correctly. |
-| 21 | `unchecking one of similar tasks` | Unchecking one of two same-named completed tasks affects only one task across all filters. |
-| 22 | `adding a task on narrow viewport` | On a 375x812 viewport, the input is visible and a task can be added and seen. |
-| 23 | `tasks disappear after reload` | Tasks are kept in memory only and the page resets to its initial state after reload. |
+| 13 | `pressing enter with spaces` | Pressing Enter on a whitespace-only name is rejected and the validation message is shown. |
+| 14 | `deleting completed task from completed filter` | A completed task can be deleted from the completed filter, and the remaining task stays visible under all filters. |
+| 15 | `deleting similar tasks` | Only the first of two tasks with the same name is deleted. |
+| 16 | `similar tasks` | Two tasks with the same name can be added and are both shown in the list. |
+| 17 | `adding a task after validation error` | After a validation error, a valid task is added normally and the input is cleared. |
+| 18 | `initial state` | On load, the input is empty, the list has no tasks, the default filter is "all", and no status is shown. |
+| 19 | `special symbols` | HTML-like characters are displayed as plain text, the task is added, and the input is cleared. |
+| 20 | `completing one of similar tasks` | Completing one of two tasks with the same name affects only one task across all filters. |
+| 21 | `long task` | A very long task name is added and displayed correctly, and the input is cleared. |
+| 22 | `deleting all tasks and adding a new one` | After all tasks are deleted, a new task can be added and the list updates correctly. |
+| 23 | `unchecking one of similar tasks` | Unchecking one of two same-named completed tasks affects only one task across all filters. |
+| 24 | `adding a task on narrow viewport` | On a 375x812 viewport, the input is visible and a task can be added and seen. |
+| 25 | `tasks disappear after reload` | Tasks are kept in memory only and the page resets to its initial state after reload. |
+| 26 | `deleting active task from active filter` | An active task can be deleted from the active filter while a completed task remains. |
+| 27 | `filter switching keeps task completed` | Switching filters does not lose the completed state of a task. |
+| 28 | `empty filters` | Completed, active, and all filters show no items when there are no tasks. |
 
 ## Project structure
 
