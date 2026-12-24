@@ -269,6 +269,8 @@ test.describe('TaskFlow', () => {
         await taskflowPage.fillTask('code');
         await taskflowPage.addTask();
         await expect(taskflowPage.taskList.getByText('code')).toBeVisible();
+        await expect(taskflowPage.addtask).toBeVisible();
+        await expect(taskflowPage.filter).toBeVisible();
     });
 
     test('tasks disappear after reload', async () => {

@@ -40,7 +40,7 @@ The suite contains 28 tests, run in four browser projects: `chromium`, `msedge`,
 | 21 | `long task` | A very long task name is added and displayed correctly, and the input is cleared. |
 | 22 | `deleting all tasks and adding a new one` | After all tasks are deleted, a new task can be added and the list updates correctly. |
 | 23 | `unchecking one of similar tasks` | Unchecking one of two same-named completed tasks affects only one task across all filters. |
-| 24 | `adding a task on narrow viewport` | On a 375x812 viewport, the input is visible and a task can be added and seen. |
+| 24 | `adding a task on narrow viewport` | On a 375x812 viewport, the input, add button, and filter are visible, and a task can be added and seen. |
 | 25 | `tasks disappear after reload` | Tasks are kept in memory only and the page resets to its initial state after reload. |
 | 26 | `deleting active task from active filter` | An active task can be deleted from the active filter while a completed task remains. |
 | 27 | `filter switching keeps task completed` | Switching filters does not lose the completed state of a task. |
