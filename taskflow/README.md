@@ -13,7 +13,7 @@ TaskFlow is a small local task-list application used to practise browser test au
 
 ## Test coverage
 
-The suite contains 28 tests:
+The suite contains 28 tests, run in four browser projects: `chromium`, `msedge`, `firefox`, and `webkit` (112 test runs in total):
 
 | # | Test | What it checks |
 |---|------|----------------|
@@ -63,7 +63,7 @@ taskflow/
 ## Requirements
 
 - Node.js 18 or newer.
-- Microsoft Edge: the Playwright configuration uses the `msedge` channel, so Edge must be installed.
+- Playwright browsers: Chromium, Firefox, WebKit, and Microsoft Edge (the `msedge` project uses the `msedge` channel).
 
 ## Run the tests
 
@@ -71,7 +71,17 @@ Run these commands from the `taskflow` folder:
 
 ```powershell
 npm install
+npx playwright install chromium firefox webkit msedge
 npm test
+```
+
+To run only one browser project:
+
+```powershell
+npx playwright test --project=chromium
+npx playwright test --project=msedge
+npx playwright test --project=firefox
+npx playwright test --project=webkit
 ```
 
 Useful commands:

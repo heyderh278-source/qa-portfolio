@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   test:
-    name: TaskFlow (Microsoft Edge)
+    name: TaskFlow (chromium, msedge, firefox, webkit)
     runs-on: windows-latest
 
     defaults:
@@ -34,8 +34,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Install Microsoft Edge
-        run: npx playwright install --no-progress msedge
+      - name: Install Playwright browsers
+        run: npx playwright install --no-progress chromium firefox webkit msedge
 
       - name: Run TaskFlow Playwright tests
         run: npm test
